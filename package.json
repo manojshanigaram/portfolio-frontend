@@ -6,6 +6,10 @@
     "node": "22.x"
   },
   "dependencies": {
-    "mongodb": "^6.0.0"
+    "mongodb": "^6.21.0"
+  },
+  "scripts": {
+    "audit": "npm audit --audit-level=moderate",
+    "check": "node --check netlify/functions/contact.js && node --check script.js"
   }
 }
