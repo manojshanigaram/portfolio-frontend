@@ -1,6 +1,6 @@
 const { MongoClient } = require("mongodb");
 let connection;
-const { randomUUID } = require("node:crypto");
+const { randomUUID, createHash } = require("node:crypto");
 function diagnostic(stage, error, requestId) {
     const names = ["MongoParseError", "MongoServerError", "MongoServerSelectionError", "MongoNetworkError", "MongoNetworkTimeoutError", "MongoInvalidArgumentError", "MongoAuthenticationError", "MongoNotConnectedError", "MongoWriteConcernError", "TypeError", "TimeoutError", "AbortError"];
     const codes = ["ENOTFOUND", "ECONNREFUSED", "ETIMEDOUT", "EAI_AGAIN", "ECONNRESET", "ERR_TLS_CERT_ALTNAME_INVALID", "MISSING_MONGO_URI", "MISSING_TELEGRAM_CONFIG"];
@@ -13,8 +13,8 @@ function diagnostic(stage, error, requestId) {
         telegramConfigured: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID)
     }));
 }
-function reply(statusCode, message) {
-    return { statusCode, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify({ success: statusCode === 200, message }) };
+function reply(statusCode, message, extraHeaders = {}) {
+    return { statusCode, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extraHeaders }, body: JSON.stringify({ success: statusCode === 200, message }) };
 }
 async function database() {
     if (!connection) {
@@ -26,6 +26,7 @@ async function database() {
 }
 exports.handler = async event => {
     if (event.httpMethod !== "POST") return reply(405, "Method not allowed");
+    if (!/^application\/json(?:\s*;|$)/i.test(event.headers?.["content-type"] || "")) return reply(415, "Expected JSON");
     if (!event.body || event.body.length > 24000) return reply(400, "Invalid request");
     let data;
     try { data = JSON.parse(event.body); } catch { return reply(400, "Invalid request"); }
@@ -37,6 +38,25 @@ exports.handler = async event => {
     let stage = "mongo_connect";
     try {
         const db = await database();
+        stage = "rate_limit";
+        const ip = event.headers?.["x-nf-client-connection-ip"];
+        if (!ip) return reply(503, "Please try again later.");
+        const windowMs = 15 * 60 * 1000;
+        const now = Date.now();
+        const bucket = Math.floor(now / windowMs);
+        const limits = db.collection("contact_rate_limits");
+        await limits.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+        const key = createHash("sha256").update(ip + ":" + bucket).digest("hex");
+        const filter = { _id: key };
+        const update = { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date((bucket + 1) * windowMs) } };
+        let limit;
+        try {
+            limit = await limits.findOneAndUpdate(filter, update, { upsert: true, returnDocument: "after" });
+        } catch (error) {
+            if (error.code !== 11000) throw error;
+            limit = await limits.findOneAndUpdate(filter, update, { returnDocument: "after" });
+        }
+        if (!limit || limit.count > 5) return reply(429, "Too many messages. Please try again later.", { "Retry-After": String(Math.ceil(((bucket + 1) * windowMs - now) / 1000)) });
         stage = "mongo_insert";
         const contacts = db.collection("contacts");
         const contact = { name: name.trim(), email: email.trim(), message: message.trim(), createdAt: new Date(), notificationStatus: "pending" };
