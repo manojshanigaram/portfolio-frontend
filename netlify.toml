@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+  command = "mkdir -p public && cp index.html script.js styles.css manu.png resume.pdf public/"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200
+  force = true
