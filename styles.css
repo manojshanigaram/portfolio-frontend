@@ -593,3 +593,8 @@ button:hover{
     }
 
 }
+
+#contactForm button:disabled { opacity: .7; cursor: wait; }
+#contactForm button[aria-busy="true"]::before { content: ''; display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; margin-right: 8px; vertical-align: middle; animation: contact-spin .8s linear infinite; }
+@keyframes contact-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #contactForm button[aria-busy="true"]::before { animation: none; } }
