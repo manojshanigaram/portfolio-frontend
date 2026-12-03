@@ -7,65 +7,43 @@ function scrollToContact() {
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-
-    contactForm.addEventListener("submit", async function (e) {
-
-        e.preventDefault();
-
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const message = document.getElementById("message").value.trim();
-
+    contactForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = contactForm.querySelector('button[type="submit"]');
         const status = document.getElementById("statusMessage");
-
-        status.innerText = "";
-        status.style.color = "white";
-
-        if (!name || !email || !message) {
-
+        if (button.disabled) return;
+        const data = Object.fromEntries(new FormData(contactForm));
+        if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
             status.style.color = "red";
-            status.innerText = "Please fill all the fields.";
-
+            status.textContent = "Please fill all the fields.";
             return;
         }
-
+        const original = button.textContent;
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        button.textContent = "Sending...";
+        status.style.color = "white";
+        status.textContent = "Sending your message...";
         try {
-
-            const response = await fetch("https://portfolio-backend-1-35bf.onrender.com/api/contact",{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json"
-				},
-				body: JSON.stringify({
-					name,
-					email,
-					message
-				})
-			}
-			);
-
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
             const result = await response.json();
-
-            if (response.ok) {
-                status.style.color = "lightgreen";
-                status.innerText = result.message;
-                contactForm.reset();
-            } else {
-                status.style.color = "red";
-                status.innerText = result.message || "Failed to send message.";
-            }
-
-        } catch (err) {
-  console.error("ERROR:", err);
-
-  res.status(500).json({
-    success: false,
-    message: err.message
-  });
-}
-
+            if (!response.ok || !result.success) throw new Error(result.message || "Failed to send message.");
+            status.style.color = "lightgreen";
+            status.textContent = result.message;
+            contactForm.reset();
+        } catch {
+            status.style.color = "red";
+            status.textContent = "Unable to send message. Please try again.";
+        } finally {
+            button.disabled = false;
+            button.removeAttribute("aria-busy");
+            button.textContent = original;
+        }
     });
-
 }
 
 const sections = document.querySelectorAll("section");
