@@ -484,27 +484,28 @@
 
                 <input
                     type="text"
-                    id="name"
+                    id="name" name="name" maxlength="100"
                     placeholder="Your Name"
                     required>
 
                 <input
                     type="email"
-                    id="email"
+                    id="email" name="email" maxlength="254"
                     placeholder="Your Email"
                     required>
 
                 <textarea
-                    id="message"
+                    id="message" name="message" maxlength="3000"
                     rows="6"
                     placeholder="Your Message"
                     required></textarea>
 
+                <div hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
                 <button type="submit">
                     Send Message
                 </button>
 
-                <p id="statusMessage"></p>
+                <p id="statusMessage" role="status" aria-live="polite"></p>
 
             </form>
 
