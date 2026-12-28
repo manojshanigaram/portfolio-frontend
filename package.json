@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "dependencies": {
-    "mongodb": "^7.9.0"
+    "mongodb": "^8.0.0"
   },
   "scripts": {
     "audit": "npm audit --audit-level=moderate",
