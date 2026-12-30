@@ -230,3 +230,93 @@ if (footer) {
 }
 
 console.log("Portfolio Loaded Successfully!");
+
+// ================= LIVE CODING STATISTICS =================
+(() => {
+    const container = document.getElementById("codingStats");
+    const refreshButton = document.getElementById("refreshCodingStats");
+    const updatedLabel = document.getElementById("codingStatsUpdated");
+    if (!container || !refreshButton) return;
+
+    const number = value => {
+        if (value === null || value === undefined || value === "") return "—";
+        return typeof value === "number" ? value.toLocaleString() : String(value);
+    };
+
+    const setStat = (card, key, value, suffix = "") => {
+        const node = card.querySelector('[data-stat="' + key + '"]');
+        if (node) node.textContent = value === null || value === undefined ? "—" : number(value) + suffix;
+    };
+
+    async function loadCodingStats() {
+        refreshButton.disabled = true;
+        refreshButton.setAttribute("aria-busy", "true");
+        refreshButton.innerHTML = '<i class="fas fa-rotate fa-spin" aria-hidden="true"></i> Updating…';
+        container.setAttribute("aria-busy", "true");
+
+        try {
+            const response = await fetch("/api/coding-stats", {
+                headers: { "Accept": "application/json" },
+                cache: "no-store"
+            });
+            if (!response.ok) throw new Error("Unable to load coding statistics.");
+            const result = await response.json();
+
+            for (const platform of ["leetcode", "github", "codechef"]) {
+                const card = container.querySelector('[data-platform="' + platform + '"]');
+                const item = result.platforms && result.platforms[platform];
+                if (!card || !item) continue;
+
+                const status = card.querySelector("[data-status]");
+                const link = card.querySelector("[data-profile-link]");
+                if (!item.ok) {
+                    status.textContent = item.error || "Stats are temporarily unavailable.";
+                    status.classList.add("is-unavailable");
+                    continue;
+                }
+
+                const data = item.data || {};
+                status.textContent = "Live public profile data";
+                status.classList.remove("is-unavailable");
+                if (link && data.profileUrl) link.href = data.profileUrl;
+
+                if (platform === "leetcode") {
+                    setStat(card, "totalSolved", data.totalSolved);
+                    setStat(card, "easySolved", data.easySolved);
+                    setStat(card, "mediumSolved", data.mediumSolved);
+                    setStat(card, "hardSolved", data.hardSolved);
+                    setStat(card, "ranking", data.ranking);
+                } else if (platform === "github") {
+                    setStat(card, "publicRepos", data.publicRepos);
+                    setStat(card, "followers", data.followers);
+                    setStat(card, "stars", data.stars);
+                } else {
+                    setStat(card, "rating", data.rating);
+                    setStat(card, "stars", data.stars);
+                    setStat(card, "globalRank", data.globalRank);
+                    setStat(card, "contestsParticipated", data.contestsParticipated);
+                }
+            }
+
+            if (updatedLabel && result.updatedAt) {
+                updatedLabel.textContent = "Last updated: " + new Date(result.updatedAt).toLocaleString();
+            }
+        } catch (error) {
+            container.querySelectorAll("[data-status]").forEach(node => {
+                if (node.textContent.includes("Loading")) {
+                    node.textContent = error.message || "Unable to load stats. Please try again.";
+                    node.classList.add("is-unavailable");
+                }
+            });
+            if (updatedLabel) updatedLabel.textContent = "Could not refresh statistics. Please try again.";
+        } finally {
+            container.setAttribute("aria-busy", "false");
+            refreshButton.disabled = false;
+            refreshButton.removeAttribute("aria-busy");
+            refreshButton.innerHTML = '<i class="fas fa-rotate" aria-hidden="true"></i> Refresh stats';
+        }
+    }
+
+    refreshButton.addEventListener("click", loadCodingStats);
+    loadCodingStats();
+})();

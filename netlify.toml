@@ -15,6 +15,12 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/api/coding-stats"
+  to = "/.netlify/functions/coding-stats"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

@@ -35,6 +35,7 @@
             <li><a href="#skills">Skills</a></li>
 
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#coding-stats">Coding Stats</a></li>
 
             <li><a href="#certifications">Certifications</a></li>
 
@@ -388,6 +389,67 @@
 
     </section>
 
+
+
+    <!-- ================= LIVE CODING STATS ================= -->
+    <section id="coding-stats" class="section coding-section">
+        <div class="coding-heading">
+            <div>
+                <p class="coding-eyebrow">PRACTICE. COMPETE. BUILD.</p>
+                <h2>My Coding Progress</h2>
+                <p class="coding-intro">A live snapshot of my problem-solving practice and developer activity.</p>
+            </div>
+            <button id="refreshCodingStats" class="refresh-stats" type="button">
+                <i class="fas fa-rotate" aria-hidden="true"></i> Refresh stats
+            </button>
+        </div>
+
+        <div class="coding-grid" id="codingStats" aria-live="polite" aria-busy="true">
+            <article class="coding-card" data-platform="leetcode">
+                <div class="coding-card-top"><span class="platform-icon leetcode-icon"><i class="fas fa-code"></i></span><span class="platform-label">LEETCODE</span></div>
+                <h3>LeetCode</h3>
+                <p class="coding-primary" data-stat="totalSolved">Loading…</p>
+                <p class="coding-muted">Problems solved</p>
+                <div class="difficulty-list">
+                    <span>Easy <strong data-stat="easySolved">—</strong></span>
+                    <span>Medium <strong data-stat="mediumSolved">—</strong></span>
+                    <span>Hard <strong data-stat="hardSolved">—</strong></span>
+                </div>
+                <p class="coding-detail">Contest / global rank: <strong data-stat="ranking">—</strong></p>
+                <a class="coding-link" href="https://leetcode.com/u/manoj_shanigaram/" target="_blank" rel="noopener noreferrer" data-profile-link>View profile <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <p class="coding-status" data-status>Waiting for profile configuration</p>
+            </article>
+
+            <article class="coding-card" data-platform="github">
+                <div class="coding-card-top"><span class="platform-icon github-icon"><i class="fab fa-github"></i></span><span class="platform-label">GITHUB</span></div>
+                <h3>GitHub</h3>
+                <p class="coding-primary" data-stat="publicRepos">Loading…</p>
+                <p class="coding-muted">Public repositories</p>
+                <div class="github-metrics">
+                    <span><strong data-stat="followers">—</strong> Followers</span>
+                    <span><strong data-stat="stars">—</strong> Stars earned</span>
+                </div>
+                <a class="coding-link" href="https://github.com/manojshanigaram" target="_blank" rel="noopener noreferrer" data-profile-link>View profile <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <p class="coding-status" data-status>Loading GitHub profile…</p>
+            </article>
+
+            <article class="coding-card" data-platform="codechef">
+                <div class="coding-card-top"><span class="platform-icon codechef-icon"><i class="fas fa-trophy"></i></span><span class="platform-label">CODECHEF</span></div>
+                <h3>CodeChef</h3>
+                <p class="coding-primary" data-stat="rating">Loading…</p>
+                <p class="coding-muted">Current rating</p>
+                <div class="difficulty-list codechef-metrics">
+                    <span>Stars <strong data-stat="stars">—</strong></span>
+                    <span>Global rank <strong data-stat="globalRank">—</strong></span>
+                    <span>Contests <strong data-stat="contestsParticipated">—</strong></span>
+                </div>
+                <a class="coding-link" href="https://www.codechef.com/users/its_manu1112" rel="noopener noreferrer" data-profile-link>View profile <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <p class="coding-status" data-status>Waiting for profile configuration</p>
+            </article>
+        </div>
+        <p class="coding-updated" id="codingStatsUpdated">Stats update when this page is opened or refreshed.</p>
+        <p class="coding-disclaimer">Statistics are retrieved from public profiles and community-maintained providers. Provider outages or profile privacy settings may temporarily affect availability.</p>
+    </section>
 
     <!-- ================= CERTIFICATIONS ================= -->
 
