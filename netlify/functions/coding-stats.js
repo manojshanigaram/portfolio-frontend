@@ -100,8 +100,10 @@ async function getCodeChef(username) {
 
     return {
         username: profilePayload.username || ratingPayload.username || username,
-        rating: firstValue(rating.currentRating, rating.rating, rating.current_rating, profile.rating),
-        highestRating: firstValue(rating.highestRating, rating.highest_rating, profile.highestRating),
+        // The canonical /rating endpoint returns { current, max, history }.
+        // Older aliases may expose currentRating/highestRating, so retain fallbacks.
+        rating: firstValue(rating.current, rating.currentRating, rating.rating, rating.current_rating, profile.currentRating, profile.rating),
+        highestRating: firstValue(rating.max, rating.highestRating, rating.highest_rating, profile.highestRating),
         stars: firstValue(profile.stars, contests.rank, profile.rank),
         globalRank: firstValue(contests.globalRanking, contests.globalRank, contests.global_rank),
         countryRank: firstValue(contests.countryRanking, contests.countryRank, contests.country_rank),
