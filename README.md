@@ -13,12 +13,12 @@ Netlify builds the existing static site into public/ and bundles the contact fun
 Messages are saved before Telegram delivery. Failed notifications are recorded in notificationStatus; no automatic retry is implemented. Basic honeypot protection is included, but production abuse may require CAPTCHA or rate limiting. Telegram is awaited with a four-second timeout; serverless and database cold starts may still occur. Free-tier usage limits apply. Visitor contact details are shared with Telegram for notification delivery.
 
 ## Live coding statistics
-The portfolio includes a `/api/coding-stats` Netlify Function for public GitHub, LeetCode and CodeChef profile statistics. Configure these environment variables in Netlify (Site configuration → Environment variables):
+The portfolio includes a /api/coding-stats Netlify Function for public GitHub, LeetCode and CodeChef profile statistics. The following profile handles are preconfigured in the function and .env.example:
 
-- `GITHUB_USERNAME`: defaults to `manojshanigaram`
-- `LEETCODE_USERNAME`: your public LeetCode handle
-- `CODECHEF_USERNAME`: your public CodeChef handle
+- GITHUB_USERNAME=manojshanigaram
+- LEETCODE_USERNAME=manoj_shanigaram
+- CODECHEF_USERNAME=its_manu1112
 
-The GitHub card uses GitHub's public REST API. LeetCode and CodeChef use community-maintained, unofficial public-statistics services; they may be rate-limited, unavailable, or change their response format. The function reports provider failures per platform rather than showing fabricated values. The response is cached at the CDN for up to 10 minutes.
+You can override these values in Netlify environment variables if your handles change. The GitHub card uses GitHub's public REST API. LeetCode and CodeChef use community-maintained, unofficial public-statistics services; their current JSON envelope is normalized by the function. These services may be rate-limited, unavailable, or change their response format. The function reports provider failures per platform rather than showing fabricated values. The response is cached at the CDN for up to 10 minutes.
 
-After setting the handles, trigger a new Netlify deploy. No API keys are required for these public profile lookups.
+After merging, trigger or wait for the Netlify deploy, then open /api/coding-stats on the deployed site to verify each provider's ok status and data. No API keys are required for these public profile lookups.
