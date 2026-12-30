@@ -238,9 +238,10 @@ console.log("Portfolio Loaded Successfully!");
     const updatedLabel = document.getElementById("codingStatsUpdated");
     if (!container || !refreshButton) return;
 
-    const number = value => value === null || value === undefined || value === ""
-        ? "—"
-        : Number(value).toLocaleString();
+    const number = value => {
+        if (value === null || value === undefined || value === "") return "—";
+        return typeof value === "number" ? value.toLocaleString() : String(value);
+    };
 
     const setStat = (card, key, value, suffix = "") => {
         const node = card.querySelector('[data-stat="' + key + '"]');
