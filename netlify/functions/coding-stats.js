@@ -44,8 +44,7 @@ async function getGitHub(username) {
 async function getLeetCode(username) {
     const data = await fetchJson(`https://leetcode-stats.tashif.codes/${encodeURIComponent(username)}`, "LeetCode");
 
-    if (data.status && !["success", "OK"].includes(String(data.status).toLowerCase()) &&
-        String(data.status).toLowerCase() !== "success") {
+    if (data.status && !["success", "ok"].includes(String(data.status).toLowerCase())) {
         throw new Error(data.message || "LeetCode profile could not be loaded");
     }
 
