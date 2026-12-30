@@ -11,3 +11,14 @@ Netlify builds the existing static site into public/ and bundles the contact fun
 - Local development: npm install, copy .env.example to .env, fill values, then npx netlify-cli dev.
 
 Messages are saved before Telegram delivery. Failed notifications are recorded in notificationStatus; no automatic retry is implemented. Basic honeypot protection is included, but production abuse may require CAPTCHA or rate limiting. Telegram is awaited with a four-second timeout; serverless and database cold starts may still occur. Free-tier usage limits apply. Visitor contact details are shared with Telegram for notification delivery.
+
+## Live coding statistics
+The portfolio includes a `/api/coding-stats` Netlify Function for public GitHub, LeetCode and CodeChef profile statistics. Configure these environment variables in Netlify (Site configuration → Environment variables):
+
+- `GITHUB_USERNAME`: defaults to `manojshanigaram`
+- `LEETCODE_USERNAME`: your public LeetCode handle
+- `CODECHEF_USERNAME`: your public CodeChef handle
+
+The GitHub card uses GitHub's public REST API. LeetCode and CodeChef use community-maintained, unofficial public-statistics services; they may be rate-limited, unavailable, or change their response format. The function reports provider failures per platform rather than showing fabricated values. The response is cached at the CDN for up to 10 minutes.
+
+After setting the handles, trigger a new Netlify deploy. No API keys are required for these public profile lookups.
