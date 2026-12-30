@@ -598,3 +598,96 @@ button:hover{
 #contactForm button[aria-busy="true"]::before { content: ''; display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; margin-right: 8px; vertical-align: middle; animation: contact-spin .8s linear infinite; }
 @keyframes contact-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #contactForm button[aria-busy="true"]::before { animation: none; } }
+
+
+/* ================= LIVE CODING STATISTICS ================= */
+.coding-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto 35px;
+}
+.coding-heading h2 { text-align: left; margin-bottom: 8px; }
+.coding-heading h2::after { margin: 12px 0 0; }
+.coding-eyebrow { color: #f97316; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+.coding-intro { color: #cbd5e1; }
+.refresh-stats {
+    flex: 0 0 auto;
+    border: 1px solid rgba(56,189,248,.45);
+    border-radius: 30px;
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 12px 20px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+.refresh-stats:hover { background: #0c4a6e; }
+.refresh-stats:disabled { opacity: .65; cursor: wait; }
+.coding-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: auto;
+}
+.coding-card {
+    min-width: 0;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid rgba(148,163,184,.18);
+    background: linear-gradient(145deg, #1e293b, #111c31);
+    box-shadow: 0 12px 28px rgba(0,0,0,.2);
+    transition: transform .25s ease, border-color .25s ease;
+}
+.coding-card:hover { transform: translateY(-6px); border-color: rgba(56,189,248,.5); }
+.coding-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.platform-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(56,189,248,.12);
+    color: #38bdf8;
+    font-size: 20px;
+}
+.leetcode-icon { color: #f59e0b; background: rgba(245,158,11,.12); }
+.github-icon { color: #e2e8f0; background: rgba(226,232,240,.1); }
+.codechef-icon { color: #fb923c; background: rgba(251,146,60,.12); }
+.platform-label { color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+.coding-card h3 { color: #fff; font-size: 23px; margin-bottom: 8px; }
+.coding-primary { color: #38bdf8; font-size: 38px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.coding-muted { color: #94a3b8; margin: 5px 0 22px; font-size: 14px; }
+.difficulty-list, .github-metrics { display: grid; gap: 10px; margin: 18px 0; }
+.difficulty-list span, .github-metrics span {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+.difficulty-list strong, .github-metrics strong { color: #fff; }
+.codechef-metrics { min-height: 91px; }
+.coding-detail { color: #cbd5e1; font-size: 13px; margin: 14px 0; }
+.coding-detail strong { color: #fff; }
+.coding-link { display: inline-block; color: #38bdf8; font-weight: 600; text-decoration: none; margin-top: 12px; }
+.coding-link:hover { color: #f97316; }
+.coding-status { color: #86efac; font-size: 12px; margin-top: 18px; overflow-wrap: anywhere; }
+.coding-status.is-unavailable { color: #fbbf24; }
+.coding-updated, .coding-disclaimer { max-width: 1200px; margin: 20px auto 0; color: #94a3b8; font-size: 12px; }
+.coding-disclaimer { margin-top: 8px; }
+#codingStats[aria-busy="true"] .coding-card { opacity: .82; }
+@media (max-width: 900px) { .coding-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+    .coding-heading { align-items: stretch; flex-direction: column; }
+    .coding-heading h2 { text-align: center; }
+    .coding-heading h2::after { margin: 12px auto 0; }
+    .coding-grid { grid-template-columns: 1fr; }
+    .refresh-stats { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .coding-card, .refresh-stats { transition: none; }
+}
