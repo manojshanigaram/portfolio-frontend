@@ -10,6 +10,6 @@
   },
   "scripts": {
     "audit": "npm audit --audit-level=moderate",
-    "check": "node --check netlify/functions/contact.js && node --check script.js"
+    "check": "node --check netlify/functions/contact.js && node --check netlify/functions/coding-stats.js && node --check script.js"
   }
 }
